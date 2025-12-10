@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrew Jackson Presidency: Historical Analysis</title>
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #A0522D;
+            --light-color: #F5DEB3;
+            --dark-color: #5C4033;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f9f5f0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(0,0,0,0.1)"/></svg>');
+            opacity: 0.2;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 1.2rem 0 0.8rem;
+            font-size: 1.4rem;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            text-align: center;
+        }
+        
+        /* Lists */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        /* Visual Elements */
+        .visual-aid {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .visual-item {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-left: 4px solid var(--secondary-color);
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>Andrew Jackson Presidency</h1>
+            <p class="subtitle">Historical Analysis of the 7th U.S. President (1829-1837)</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#jackson-presidency">Jackson's Presidency</a></li>
+                <li><a href="#indian-removal">Indian Removal</a></li>
+                <li><a href="#nullification">Nullification Crisis</a></li>
+                <li><a href="#bank-war">Bank War</a></li>
+                <li><a href="#party-system">Party System</a></li>
+                <li><a href="#video-analysis">Video Analysis</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="jackson-presidency" class="section">
+            <h2>The Jackson Presidency</h2>
+            
+            <div class="visual-aid">
+                <div class="visual-item">
+                    <div class="icon">⚖️</div>
+                    <h3>Electoral Comparison</h3>
+                    <p><strong>1824:</strong> Sectional election, Jackson won popular vote but House chose Adams<br>
+                    <strong>1828:</strong> National victory, clear electoral majority</p>
+                </div>
+                <div class="visual-item">
+                    <div class="icon">👑</div>
+                    <h3>Different from Predecessors</h3>
+                    <p>1. Military hero & "common man"<br>
+                    2. Used spoils system & kitchen cabinet<br>
+                    3. Aggressive veto power</p>
+                </div>
+                <div class="visual-item">
+                    <div class="icon">🗳️</div>
+                    <h3>Sectional Figures</h3>
+                    <p>Politicians representing regional interests over national ones</p>
+                </div>
+            </div>
+            
+            <h3>Sectional Leaders of Jackson's Era</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>From Where?</th>
+                        <th>What are they all about?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>John C. Calhoun</strong></td>
+                        <td>South Carolina</td>
+                        <td>Champion of states' rights, nullification, and protecting the Southern agrarian/slaveholding economy.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Daniel Webster</strong></td>
+                        <td>Massachusetts</td>
+                        <td>Spokesman for New England and Northern business interests, supported tariffs and a strong national Union.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Henry Clay</strong></td>
+                        <td>Kentucky (West)</td>
+                        <td>The "Great Compromiser," promoted the American System (national bank, tariffs, internal improvements) to link the West and North.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="highlight">
+                <p><strong>Key Insight:</strong> Jackson took power from Congress and the Judiciary by frequently using the veto and defying Supreme Court rulings.</p>
+            </div>
+            
+            <h3>Jackson's Three Promises When Taking Office</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Indian Removal</h3>
+                    <p>Relocate Native American tribes west of the Mississippi River</p>
+                </div>
+                <div class="card">
+                    <h3>Stop Federal Internal Improvements</h3>
+                    <p>Oppose federal funding for roads, canals, and other infrastructure projects</p>
+                </div>
+                <div class="card">
+                    <h3>Destroy the National Bank</h3>
+                    <p>Eliminate the Second Bank of the United States</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="indian-removal" class="section">
+            <h2>Indian Removal</h2>
+            
+            <h3>Cherokee Distinction</h3>
+            <p>The Cherokee had extensively <strong>assimilated</strong> to white American culture: they had a written constitution, a newspaper, farms, schools, and a government modeled on the U.S. system.</p>
+            
+            <h3>States' Actions</h3>
+            <p>States like Georgia sought to invalidate <strong>federal treaties</strong> that granted self-governing status to Indian lands, wanting to open the land for white settlement (especially after gold was discovered).</p>
+            
+            <h3>Indian Removal Act</h3>
+            <p>Gave the president power to <strong>negotiate treaties for removal</strong> and to use <strong>force</strong> to relocate Native American tribes west of the Mississippi River.</p>
+            
+            <h3>Cherokee Resistance</h3>
+            <p>The Cherokee attempted to stop removal by suing the state of Georgia, taking their case to the <strong>U.S. Supreme Court</strong>.</p>
+            
+            <h3>Supreme Court Decision</h3>
+            <p>In <em>Worcester v. Georgia</em> (1832), the Court ruled that the <strong>Cherokee nation was sovereign</strong> and Georgia's laws did not apply to them.</p>
+            
+            <h3>Trail of Tears</h3>
+            <p>The forced, 800-mile march in 1838 where U.S. troops removed about 16,000 Cherokee from their homeland to Indian Territory (Oklahoma). Approximately <strong>4,000 Cherokee died</strong> from exposure, disease, and starvation along the way.</p>
+            
+            <h3>Pro and Con Arguments</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>A.J. Message on Indian Removal</th>
+                        <th>Senator Theodore Frelinghuysen Responds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Pro-Removal:</strong> Argues removal is for the Indians' own good—it will separate them from conflict with settlers, allow them to preserve their way of life in the West, and is a fair exchange (land for land).</td>
+                        <td><strong>Anti-Removal:</strong> Argues it is a cruel, unjust, and immoral breach of faith. The U.S. made treaties with the tribes, who have a right to their land. Forcing them off is an act of oppression.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="nullification" class="section">
+            <h2>Nullification Crisis</h2>
+            
+            <div class="visual-aid">
+                <div class="visual-item">
+                    <div class="icon">⚔️</div>
+                    <h3>Core Debate</h3>
+                    <p><strong>States' Rights vs. Federal Power</strong></p>
+                </div>
+                <div class="visual-item">
+                    <div class="icon">📜</div>
+                    <h3>Ordinance of Nullification</h3>
+                    <p>South Carolina declared federal tariffs <strong>null and void</strong> within state borders</p>
+                </div>
+                <div class="visual-item">
+                    <div class="icon">🏆</div>
+                    <h3>Winner</h3>
+                    <p><strong>President Jackson / Federal Power</strong> won with the Force Bill threat</p>
+                </div>
+            </div>
+            
+            <h3>Tariff Debate</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>WHO LIKES THEM? WHY?</th>
+                        <th>WHO HATES THEM? WHY?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Northern Manufacturers and Western Farmers:</strong> Tariffs protected their goods and industries from foreign competition.</td>
+                        <td><strong>Southern Planters:</strong> Tariffs raised prices on imported goods and risked retaliatory tariffs on their cotton exports, hurting their economy.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Timeline of the Nullification Crisis</h3>
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1828 - Tariff of Abominations</h4>
+                            <p>Congress passes high tariff; South Carolina protests</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1828 - South Carolina Exposition</h4>
+                            <p>Calhoun anonymously writes doctrine of nullification</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1832 - New Tariff Passed</h4>
+                            <p>Congress passes Tariff of 1832; South Carolina not satisfied</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Nov 1832 - Ordinance of Nullification</h4>
+                            <p>South Carolina convention nullifies tariffs</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Dec 1832 - Jackson Responds</h4>
+                            <p>Jackson issues proclamation defending federal authority</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1833 - Force Bill & Compromise</h4>
+                            <p>Congress passes Force Bill and compromise tariff; crisis ends</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="bank-war" class="section">
+            <h2>Bank War & Economic Policies</h2>
+            
+            <h3>Internal Improvements</h3>
+            <p>The country needed a <strong>national transportation infrastructure</strong> (roads, canals). <strong>Jackson did NOT help</strong>—he vetoed the Maysville Road Bill and opposed federal funding.</p>
+            
+            <h3>Laissez-Faire Economics?</h3>
+            <div class="highlight">
+                <p><strong>Yes and No—It's complicated.</strong> Jackson opposed federal economic planning (laissez-faire), but federal court decisions actively shaped the economy by limiting state regulations and promoting a national market (not purely hands-off).</p>
+            </div>
+            
+            <h3>Why Jackson Hated the Bank</h3>
+            <p>He saw it as a <strong>corrupt monopoly</strong> that benefited wealthy Eastern elites and "moneyed aristocrats" at the expense of common farmers and workers. He also blamed it for causing the Panic of 1819.</p>
+            
+            <h3>Panic of 1837</h3>
+            <p>People got mad because Jackson's <strong>war on the Bank</strong> caused economic instability. After he moved federal funds to "pet banks," they issued too much paper money, leading to wild speculation. Jackson's "Specie Circular" then caused a credit crunch, leading to the <strong>Panic of 1837</strong>—a severe six-year economic depression with bank failures and unemployment.</p>
+            
+            <h3>Federal Government's Role in Economic Depression</h3>
+            <p><strong>Essentially none.</strong> The government did not bail out banks, provide unemployment relief, or fund public works projects. Aid came only from private charities.</p>
+            
+            <h3>Political Party Systems</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>First Party System</h3>
+                    <p><strong>Federalists vs. Democratic-Republicans</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Second Party System</h3>
+                    <p><strong>Democrats vs. Whigs</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Whig Supporters</h3>
+                    <p><strong>Northern businessmen, Protestant reformers, and commercial farmers</strong></p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="video-analysis" class="section">
+            <h2>Video Analysis Summaries</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>History vs. Andrew Jackson</h3>
+                    <p><strong>Guiding Question:</strong> Guilty or not guilty?</p>
+                    <p><strong>Verdict:</strong> Mixed; he was a product of his time but made consequential, often cruel choices.</p>
+                    <p><strong>Takeaways:</strong></p>
+                    <ol>
+                        <li>A complex figure: champion of the common man but a slave owner.</li>
+                        <li>His Indian Removal policy is a major stain on his legacy.</li>
+                        <li>He strengthened the presidency but often at the cost of constitutional norms.</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Spoils System</h3>
+                    <p><strong>Guiding Question:</strong> Why might the Spoils system be a bad idea?</p>
+                    <p><strong>Answer:</strong> It can lead to corruption and incompetent government.</p>
+                    <p><strong>Takeaways:</strong></p>
+                    <ol>
+                        <li>Puts loyalty over merit and qualifications.</li>
+                        <li>Can lead to inefficiency and graft.</li>
+                        <li>Jackson defended it as "rotation in office" to prevent a permanent bureaucracy.</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Nullification Crisis</h3>
+                    <p><strong>Guiding Question:</strong> Who won in nullification?</p>
+                    <p><strong>Answer:</strong> The federal government / Andrew Jackson.</p>
+                    <p><strong>Takeaways:</strong></p>
+                    <ol>
+                        <li>Jackson upheld federal supremacy with the Force Bill.</li>
+                        <li>SC backed down but nullified the Force Bill anyway.</li>
+                        <li>The crisis previewed the secession arguments of 1860.</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Indian Removal Act</h3>
+                    <p><strong>Guiding Question:</strong> Who sided with the Cherokee?</p>
+                    <p><strong>Answer:</strong> The U.S. Supreme Court (in Worcester v. Georgia).</p>
+                    <p><strong>Takeaways:</strong></p>
+                    <ol>
+                        <li>The Court ruled in favor of Cherokee sovereignty.</li>
+                        <li>Jackson famously refused to enforce the decision.</li>
+                        <li>Removal led to the deadly "Trail of Tears."</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Historical Analysis of Andrew Jackson's Presidency (1829-1837)</p>
+            <p>Based on textbook materials, APUSH reviews, and historical video analyses</p>
+            <p>Created for educational purposes</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight current section in navigation
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('nav a');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add active class styling
+        const style = document.createElement('style');
+        style.textContent = `
+            nav a.active {
+                background-color: rgba(255, 255, 255, 0.3) !important;
+                font-weight: bold;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
